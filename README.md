@@ -177,6 +177,7 @@ Connect nanobot to your favorite chat platform.
 | **Slack** | Bot token + App-Level token |
 | **Email** | IMAP/SMTP credentials |
 | **QQ** | App ID + App Secret |
+| **Signal** | signal-cli-rest-api + phone number |
 
 <details>
 <summary><b>Telegram</b> (Recommended)</summary>
@@ -501,6 +502,48 @@ nanobot gateway
 ```
 
 Now send a message to the bot from QQ — it should respond!
+
+</details>
+
+<details>
+<summary><b>Signal</b></summary>
+
+Uses **[signal-cli-rest-api](https://github.com/bbernhard/signal-cli-rest-api/)** with WebSocket — no public IP required.
+
+**1. Run signal-cli-rest-api**
+
+```bash
+docker run -d --name signal-api -p 8080:8080 \
+  -v ./signal-cli-config:/home/.local/share/signal-cli \
+  bbernhard/signal-cli-rest-api
+```
+
+**2. Register your phone number**
+
+Please follow the registration process described in the [signal-cli-rest-api documentation](https://github.com/bbernhard/signal-cli-rest-api/blob/master/doc/EXAMPLES.md) and follow the instructions to test your registration/account.
+
+**3. Configure**
+
+```json
+{
+  "channels": {
+    "signal": {
+      "enabled": true,
+      "api_url": "http://sign-cli-rest-api.host:8080",
+      "phone_number": "+1234567890",
+      "allow_from": []
+    }
+  }
+}
+```
+
+> `allow_from`: Leave empty to allow all senders, or add phone numbers to restrict access.
+
+**4. Run**
+
+```bash
+nanobot gateway
+```
 
 </details>
 
